@@ -3,15 +3,23 @@ import re
 import time
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote_plus
 import yaml
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Page, sync_playwright
 
 from src.tools.tracker_db import job_exists
 
 JOBS_QUEUE_PATH = Path("data/jobs_queue.json")
 CRITERIA_PATH = Path("config/user_criteria.yaml")
 STATE_DIR = Path("data/browser_state")
+LIVE_VIEW_PATH = Path("output/live_view.png")
+
+
+def _save_live_view(page: Page) -> None:
+    try:
+        LIVE_VIEW_PATH.parent.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(LIVE_VIEW_PATH), full_page=False, timeout=3000)
+    except Exception:
+        pass
 
 
 def _parse_exp_range(text: str) -> tuple[float, float]:
@@ -45,6 +53,7 @@ def scrape_naukri_jobs(role: str, location: str, max_jobs: int = 10) -> list[dic
         try:
             page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(3500)
+            _save_live_view(page)
 
             cards = page.locator("div.srp-jobtuple-wrapper, article.jobTuple").all()
             print(f"  -> Found {len(cards)} job card(s) on search page")
@@ -74,10 +83,11 @@ def scrape_naukri_jobs(role: str, location: str, max_jobs: int = 10) -> list[dic
                     exp_text = exp_el.inner_text().strip() if exp_el.count() > 0 else ""
                     min_exp, max_exp = _parse_exp_range(exp_text)
 
-                    # Open detail page in a background tab to capture full JD text
                     detail_page = context.new_page()
                     detail_page.goto(href, wait_until="domcontentloaded", timeout=25000)
                     detail_page.wait_for_timeout(2000)
+                    _save_live_view(detail_page)
+
                     jd_el = detail_page.locator("section.styles_job-desc-container__txpYf, div.job-desc").first
                     jd_text = jd_el.inner_text().strip() if jd_el.count() > 0 else title
                     detail_page.close()

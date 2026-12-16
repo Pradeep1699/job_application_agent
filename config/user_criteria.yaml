@@ -1,18 +1,18 @@
 target_roles:
-  - "Software Engineer"
-  - "Full Stack Developer"
-  - "AI Engineer"
-  - "GenAI Developer"
-  - "Salesforce Developer"
+- Software Engineer
+- Full Stack Developer
+- AI Engineer
+- GenAI Developer
+- Salesforce Developer
 locations:
-  - "Bengaluru"
-  - "Remote"
-  - "Hybrid - Bengaluru"
+- Bengaluru
+- Remote
+- Hybrid - Bengaluru
 experience_years: 2.5
 experience_tolerance: 1.0
 min_jd_match_percent: 50
 max_applications_per_run: 15
 platforms:
-  - "linkedin"
-  - "naukri"
-  - "indeed"
+- linkedin
+- naukri
+- indeed

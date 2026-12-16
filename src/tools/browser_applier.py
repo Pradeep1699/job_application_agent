@@ -1,6 +1,7 @@
 import json
 import os
 import random
+import shutil
 import re
 import time
 from pathlib import Path
@@ -242,6 +243,7 @@ def submit_application(
 
             answers_path.write_text(json.dumps(all_filled, indent=2), encoding="utf-8")
             page.screenshot(path=str(screenshot_path), full_page=False)
+            shutil.copyfile(screenshot_path, Path("output/live_view.png"))
 
             if dry_run:
                 context.close()
@@ -259,6 +261,7 @@ def submit_application(
                 submit_btn.click()
                 page.wait_for_timeout(3000)
                 page.screenshot(path=str(screenshot_path), full_page=False)
+                shutil.copyfile(screenshot_path, Path("output/live_view.png"))
                 context.close()
                 return {
                     "success": True,
@@ -275,6 +278,7 @@ def submit_application(
         except Exception as exc:
             try:
                 page.screenshot(path=str(screenshot_path), full_page=False)
+                shutil.copyfile(screenshot_path, Path("output/live_view.png"))
             except Exception:
                 pass
             context.close()
