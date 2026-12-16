@@ -1,0 +1,5 @@
+.env
+venv/
+data/browser_state/
+data/applications.db
+output/
