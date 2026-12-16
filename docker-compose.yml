@@ -1,0 +1,15 @@
+services:
+  job-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: job-application-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./output:/app/output
